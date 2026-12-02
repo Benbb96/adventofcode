@@ -1,5 +1,4 @@
-from download_input import get_input_content
-from collections import deque
+from python.download_input import get_input_content
 
 
 def first(data):
@@ -27,29 +26,17 @@ def second(data):
      for line in data:
         print(line)
         numbers = [int(c) for c in line]
-        copy_numbers = numbers.copy()
 
         # init
-        found_indexes = []
-        last_max_char = None
-        last_index = None
-        while len(found_indexes) < 12:
-            print(f'{copy_numbers=}')
-            max_char = max(copy_numbers)
-            print(f'{max_char=}')
-            if last_max_char == max_char:
-                start = last_index + 1
-            else:
-                start = 0
-            print(f'{start=}')
-            last_max_char = max_char
-            last_index = numbers.index(max_char, start)
-            found_indexes.append(last_index)
-            del copy_numbers[copy_numbers.index(max_char)]
-
-        # sort
-        found_indexes.sort()
-        found = ''.join(str(numbers[i]) for i in found_indexes)
+        n = 12
+        found = ''
+        i = 0
+        while n > 0:
+            window = numbers[i:len(numbers) - n + 1]
+            max_char = max(window)
+            found += str(max_char)
+            i = numbers.index(max_char, i) + 1
+            n -= 1
         print(found)
         print()
         sum += int(found)
@@ -58,14 +45,14 @@ def second(data):
 
 
 if __name__ == "__main__":
-    content = get_input_content(__file__)
+    content = [line.strip() for line in get_input_content(__file__)]
     test_input = '''987654321111111
 811111111111119
 234234234234278
 818181911112111'''
-    if test_input:
-        content = test_input.split('\n')
+    # if test_input:
+    #     content = test_input.split('\n')
 
-    # print(f'Le résultat de la première partie est :\n{first(content)}')
+    print(f'Le résultat de la première partie est :\n{first(content)}')
 
     print(f'Le résultat de la deuxième partie est :\n{second(content)}')
