@@ -1,4 +1,4 @@
-from download_input import get_input_content
+from python.download_input import get_input_content
 
 
 ADJACENCY = {(1, 1), (0, 1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, -1), (-1, -1)}  # Adjacency matrix

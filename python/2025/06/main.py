@@ -1,7 +1,7 @@
 import re
 import math
 
-from download_input import get_input_content
+from python.download_input import get_input_content
 
 
 def first(data):
