@@ -1,15 +1,17 @@
-# adventofcode-benbb96
+# Advent of Code en TypeScript
 
-To install dependencies:
+Exécuté avec [Bun](https://bun.sh), utilisé pour l'édition 2023.
 
-```bash
-bun install
-```
-
-To run:
+## Lancer
 
 ```bash
-bun run index.ts
+bun install                     # une fois, dans typescript/
+cd typescript/2023/01 && bun run main.ts
 ```
 
-This project was created using `bun init` in bun v1.0.6. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.
+## Spécificités
+
+- Chaque jour vit dans `typescript/<année>/<jour>/main.ts`, à partir de `template.ts`.
+- **Input** : pas de téléchargement automatique ; le fichier `input` (ou `example`) est lu dans
+  le dossier courant via `Bun.file`, il faut donc lancer depuis le dossier du jour.
+- `utils.ts` regroupe les fonctions communes (extraction des nombres, PPCM…).

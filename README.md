@@ -7,4 +7,6 @@ I usually resolve these in Python 3, but I sometimes want to illustrate the prob
 For example, next one is from [Day 20 - 2017](https://adventofcode.com/2017/day/20) :
 ![Visualization of day 20 - 2017 resolution with Processing](processing/2017/day20/gif/day20.gif)
 
-I might try other languages next years 😀
+Each language has its own folder and README explaining how to run it:
+[Python](python/README.md) · [Rust](rust/README.md) · [TypeScript](typescript/README.md) ·
+[Zig](zig/README.md) · [Processing](processing/README.md)
