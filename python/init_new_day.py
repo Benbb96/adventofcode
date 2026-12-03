@@ -3,11 +3,16 @@ from datetime import datetime
 from os import makedirs
 from os.path import exists
 from shutil import copyfile
+from zoneinfo import ZoneInfo
+
+# Les puzzles sont publiés à minuit, heure de New York
+AOC_TIMEZONE = ZoneInfo('America/New_York')
 
 
 def main(args):
-    day = int(args[1]) if len(args) > 1 else datetime.today().day
-    year = int(args[2]) if len(args) > 2 else datetime.today().year
+    today = datetime.now(AOC_TIMEZONE)
+    day = int(args[1]) if len(args) > 1 else today.day
+    year = int(args[2]) if len(args) > 2 else today.year
 
     if not exists(str(year)):
         print(f'Create new year {year}')
